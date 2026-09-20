@@ -157,8 +157,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-Der macOS-Dateiname enthält die Architektur des GitHub-Runners, beispielsweise
-`ScreenprintSeparator-macOS-arm64.zip`. Der Windows-Build wird als
+Der Workflow erstellt getrennte macOS-Pakete für Apple Silicon
+(`ScreenprintSeparator-macOS-arm64.zip`) und ältere Intel-Macs
+(`ScreenprintSeparator-macOS-x86_64.zip`). Der Windows-Build wird als
 `ScreenprintSeparator.exe` veröffentlicht. Der Workflow erzeugt zunächst
 unsignierte Builds. Für eine öffentliche macOS-Verteilung müssen später
 Developer-ID-Zertifikat und Notarisierungsdaten als GitHub-Secrets ergänzt

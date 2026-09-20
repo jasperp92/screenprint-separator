@@ -11,8 +11,15 @@ permissions:
 
 jobs:
   build-macos:
-    name: Build macOS application
-    runs-on: macos-14
+    name: Build macOS application (${{ matrix.architecture }})
+    strategy:
+      matrix:
+        include:
+          - runner: macos-14
+            architecture: arm64
+          - runner: macos-15-intel
+            architecture: x86_64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
 
     steps:
@@ -45,6 +52,7 @@ jobs:
         shell: bash
         run: |
           architecture="$(uname -m)"
+          test "${architecture}" = "${{ matrix.architecture }}"
           archive="ScreenprintSeparator-macOS-${architecture}.zip"
           ditto -c -k --sequesterRsrc --keepParent \
             dist/ScreenprintSeparator.app "${archive}"
@@ -53,7 +61,7 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ScreenprintSeparator-macOS
+          name: ScreenprintSeparator-macOS-${{ matrix.architecture }}
           path: ${{ steps.package.outputs.archive }}
           if-no-files-found: error
 
