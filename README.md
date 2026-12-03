@@ -10,6 +10,13 @@ die einzelnen Siebe belichtet werden.
 Dies ist ein Vibecoding-Projekt von mir, das ich überwiegend mit ChatGPT Codex
 (GPT-5.6 Sol, Reasoning-Stufe „High“) entwickelt habe.
 
+> **Neu: Photoshop-Plugin.** Die Separation gibt es jetzt auch direkt in
+> Photoshop: [screenprint-separator-ps](https://github.com/jasperp92/screenprint-separator-ps).
+> Das Plugin arbeitet mit derselben Logik (Druckfarben, Überdruckzustände,
+> AM-Raster), zeigt eine Live-Vorschau und legt das Ergebnis als Ebenen in
+> einer Gruppe an. Von dort lassen sich die Rasterfilme als TIFF exportieren.
+> Die Bildvorbereitung erledigt man mit den Werkzeugen von Photoshop.
+
 ## Technologien und Libraries
 
 - **Python 3.13** als Programmiersprache und Laufzeit
